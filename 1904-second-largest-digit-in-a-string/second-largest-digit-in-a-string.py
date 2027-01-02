@@ -1,15 +1,19 @@
 class Solution:
     def secondHighest(self, s: str) -> int:
-        nums = []
 
-        for char in s:
-            if char.isdigit():
-                if int(char) not in nums:
-                    nums.append(int(char))
+        largest = -1
+        second = -1
 
-        nums.sort(reverse=True)
-        if len(nums)>=2:
-            return nums[1]
-        
-        return -1
-        
+        for ch in s:
+            if ch >= '0' and ch <= '9':
+
+                digit = int(ch)
+
+                if digit > largest:
+                    second = largest
+                    largest = digit
+
+                elif digit < largest and digit > second:
+                    second = digit
+
+        return second
