@@ -1,27 +1,23 @@
 class Solution {
 public:
     int secondHighest(string s) {
-
-        vector<int> nums;
+        int largest = -1;
+        int second = -1;
 
         for (char ch : s) {
-
-            if (isdigit(ch)) {
-
+            if (ch >= '0' && ch <= '9') {
                 int digit = ch - '0';
 
-                if (find(nums.begin(), nums.end(), digit) == nums.end()) {
-                    nums.push_back(digit);
+                if (digit > largest) {
+                    second = largest;
+                    largest = digit;
+                }
+                else if (digit < largest && digit > second) {
+                    second = digit;
                 }
             }
         }
 
-        sort(nums.begin(), nums.end(), greater<int>());
-
-        if (nums.size() >= 2) {
-            return nums[1];
-        }
-
-        return -1;
+        return second;
     }
 };
